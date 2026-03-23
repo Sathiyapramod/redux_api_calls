@@ -6,15 +6,15 @@ import myAPI from "../api/main";
 function Products() {
   const dispatch = useDispatch();
   // use State implementation
-  const [products, setProducts] = useState([]);
+  // const [products, setProducts] = useState([]);
 
   // use Effect
   useEffect(() => {
     dispatch(getAllProducts());
-  }, []);
+  }, [dispatch]);
 
-  const allState = useSelector((state) => state.productsReducer);
-  console.log(allState);
+  const products = useSelector((state) => state.productsReducer);
+  console.log(products);
 
   return (
     <div>

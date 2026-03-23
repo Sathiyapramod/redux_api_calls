@@ -11,9 +11,11 @@ export const getAllProducts = createAsyncThunk("api/products", async () => {
   try {
     //   handle the API call for get All Products
     const res = await myAPI.getAllProducts();
-    return res;
+    const result = await res.json();
+    return result;
   } catch (err) {
     console.log("error", err);
+    return err;
   }
 });
 
